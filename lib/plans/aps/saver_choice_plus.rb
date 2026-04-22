@@ -7,59 +7,44 @@ module Plans
         true
       end
 
+      def display_name
+        "APS/R2 (Saver Choice Plus)"
+      end
+
+      def notes
+        "Frozen plan."
+      end
+
       def fixed_charges
-        13
+        0.468 * 365.25 / 12
       end
 
       def demand_usage(date, kwh)
-        case date.wday
-        when 1..5
-          case date.hour
-          when 15...20
-            kwh
-          else
-            0
-          end
-        else
-          0
-        end
+        return 0 unless level(date) == 1
+        kwh
       end
 
       def demand_rate(date)
-        8.40
+        9.389
       end
 
       def level(date)
+        return 0 if aps_holiday?(date)
         case date.wday
         when 0, 6
           0
         else
-          case date.hour
-          when 15...20
-            1
-          else
-            0
-          end
+          (15...20).cover?(date.hour) ? 1 : 0
         end
       end
 
       def rate(date)
         l = level date
         case date.month
-        when 1..4, 11..12
-          case l
-          when 0
-            0.07798
-          when 1
-            0.11017
-          end
+        when 5..10
+          l == 1 ? 0.14585 : 0.08619
         else
-          case l
-          when 0
-            0.07798
-          when 1
-            0.13160
-          end
+          l == 1 ? 0.12189 : 0.08612
         end
       end
     end

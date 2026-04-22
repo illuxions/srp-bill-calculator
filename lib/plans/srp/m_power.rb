@@ -2,21 +2,29 @@ module Plans
   module SRP
     class MPower < Base
       include ::SRP::Dates
-      # I _think_ that MPower doesn't assess a separate service charge. I'd like to double check this.
+
+      def display_name
+        "SRP/E24 (M-Power)"
+      end
+
       def fixed_charges
-        20.0
+        20
+      end
+
+      def level(date)
+        :off_peak
       end
 
       def rate(date)
         case season(date)
         when :winter
-          0.0976
+          0.1097
         when :summer
-          0.1290
+          0.1204
         when :summer_peak
-          0.1361
+          0.1398
         else
-          raise "bad rate"
+          raise "Bad level"
         end
       end
     end

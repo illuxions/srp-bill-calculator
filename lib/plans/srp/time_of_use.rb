@@ -3,6 +3,10 @@ module Plans
     class TimeOfUse < Base
       include ::SRP::Dates
 
+      def display_name
+        "SRP/E26 (Time-of-Use)"
+      end
+
       def fixed_charges
         20
       end
@@ -17,9 +21,9 @@ module Plans
         when :winter
           case l
           when :off_peak
-            0.0885
+            0.0891
           when :on_peak
-            0.1145
+            0.1209
           else
             raise "Bad level"
           end
@@ -28,16 +32,16 @@ module Plans
           when :off_peak
             0.0903
           when :on_peak
-            0.2270
+            0.2289
           else
             raise "Bad level"
           end
         when :summer_peak
           case l
           when :off_peak
-            0.0906
+            0.0926
           when :on_peak
-            0.2585
+            0.2604
           else
             raise "Bad level"
           end

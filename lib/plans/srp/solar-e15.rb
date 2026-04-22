@@ -57,27 +57,27 @@ module Plans
         when :winter
           case l
           when :off_peak
-            0.0370
+            0.0564
           when :on_peak
-            0.0410
+            0.0604
           else
             raise "Bad level"
           end
         when :summer
           case l
           when :off_peak
-            0.0360
+            0.0536
           when :on_peak
-            0.0462
+            0.0638
           else
             raise "Bad level"
           end
         when :summer_peak
           case l
           when :off_peak
-            0.0412
+            0.0588
           when :on_peak
-            0.0622
+            0.0798
           else
             raise "Bad level"
           end

@@ -115,6 +115,7 @@ plans = applicable_plans.select { |c| !options[:offset] || c.solar_eligible }.ma
 
 CSV.open(options[:csv], headers: true) do |csv|
   arr = csv.to_a
+  split_kwh = arr.first && arr.first.headers.any? { |h| h.to_s =~ /off.peak.*kwh/i }
   arr.each do |row|
     row[0] = Date.strptime(row[0], "%m/%d/%Y") rescue nil
   end
@@ -122,7 +123,8 @@ CSV.open(options[:csv], headers: true) do |csv|
     date = row[0]
     time = Time.parse(row[1])
     datetime = Time.local(date.year, date.month, date.day, time.hour, time.min, time.sec)
-    plans.each { |plan| plan.add(datetime, row[2].to_f) }
+    kwh = split_kwh ? row[2].to_f + row[3].to_f : row[2].to_f
+    plans.each { |plan| plan.add(datetime, kwh) }
   end
 end
 

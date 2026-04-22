@@ -7,50 +7,22 @@ module Plans
         20
       end
 
+      def display_name
+        "SRP/E23 (Basic)"
+      end
+
       def level(date)
-        case season(date)
-        when :winter
-          :off_peak
-        when :summer
-          if monthly_usage <= 2000
-            :off_peak
-          else
-            :on_peak
-          end
-        when :summer_peak
-          if monthly_usage <= 2000
-            :off_peak
-          else
-            :on_peak
-          end
-        else
-          raise "Bad level"
-        end
+        :off_peak
       end
 
       def rate(date)
-        l = level date
         case season(date)
         when :winter
-          0.0976
+          0.1097
         when :summer
-          case l
-          when :off_peak
-            0.1267
-          when :on_peak
-            0.1310
-          else
-            raise "Bad level"
-          end
+          0.1204
         when :summer_peak
-          case l
-          when :off_peak
-            0.1333
-          when :on_peak
-            0.1446
-          else
-            raise "Bad level"
-          end
+          0.1398
         end
       end
     end
